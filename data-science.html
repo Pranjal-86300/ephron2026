@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Data Science & ML | Ephron</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-black text-white">
+
+<section class="py-24 max-w-6xl mx-auto px-6">
+
+<h1 class="text-4xl font-bold mb-6 text-cyan-400">
+  Data Science, Analytics & Machine Learning
+</h1>
+
+<p class="text-gray-300 text-lg mb-12">
+  Transform raw business data into actionable intelligence.
+</p>
+
+<h2 class="text-2xl font-bold mb-4">Why Data Matters</h2>
+
+<p class="text-gray-400 mb-8 leading-relaxed">
+  Businesses generate massive amounts of data every day.
+  Without proper analysis, this data becomes wasted potential.
+  Data-driven companies outperform competitors in decision-making,
+  forecasting, customer retention, and operational efficiency.
+</p>
+
+<h2 class="text-2xl font-bold mb-4">How Ephron Helps</h2>
+
+<ul class="text-gray-400 space-y-3 mb-12">
+  <li>✔ Business intelligence dashboards</li>
+  <li>✔ Sales and customer analytics</li>
+  <li>✔ Predictive forecasting models</li>
+  <li>✔ Machine learning systems</li>
+  <li>✔ Data cleaning and optimization</li>
+</ul>
+
+<h2 class="text-2xl font-bold mb-4">Why Choose Ephron</h2>
+
+<p class="text-gray-400 mb-12 leading-relaxed">
+  We focus on business outcomes, not just charts.
+  Our models are designed to support real-world decisions,
+  improve profitability, and scale with your growth.
+</p>
+
+<h2 class="text-2xl font-bold mb-6">Request a Data Consultation</h2>
+
+    <form id="leadForm" class="max-w-md space-y-5">
+
+    <input type="hidden" id="service" value="Data Science">
+
+    <input type="text" id="name" placeholder="Your Name" required
+    class="w-full p-3 bg-gray-900 border border-gray-700 rounded">
+
+    <input type="email" id="email" placeholder="Email" required
+    class="w-full p-3 bg-gray-900 border border-gray-700 rounded">
+
+    <input type="text" id="phone" placeholder="Phone" required
+    class="w-full p-3 bg-gray-900 border border-gray-700 rounded">
+
+    <button type="submit"
+    class="w-full bg-cyan-500 py-3 rounded text-black font-semibold">
+    Request Call
+    </button>
+
+    </form>
+
+</section>
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbz_752IUWwKPXq9Vyg6BnWCTizGeBuazyzmLZnixe9CXUdFMF7RGreZVnr-sasv0sc0AA/exec";
+document.getElementById("leadForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const data = {
+    name: document.getElementById("name").value,
+    email: document.getElementById("email").value,
+    phone: document.getElementById("phone").value,
+    service: document.getElementById("service").value
+  };
+
+  fetch(scriptURL, {
+    method: "POST",
+    body: JSON.stringify(data)
+  })
+  .then(response => response.json())
+  .then(result => {
+
+    if(result.status === "success"){
+      window.location.href = "thankyou.html";
+    } else {
+      alert("Submission failed. Please try again.");
+    }
+
+  })
+  .catch(error => {
+    alert("Network error. Please try again.");
+  });
+});
+</script>
+</body>
+</html>
